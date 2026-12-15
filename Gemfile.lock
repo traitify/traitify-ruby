@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    traitify (2.1.4)
+    traitify (2.1.5)
       activesupport (>= 5.1, < 9)
       faraday (~> 2.5)
       faraday-net_http (~> 3.0)
