@@ -13,10 +13,10 @@ module Traitify
       def_delegators :@logger, :debug, :info, :warn, :error, :fatal
 
       def request(env)
-        log(env[:method].upcase, env.url.to_s)
-        log("AUTH", env.request_headers["Authorization"], level: :debug)
-        log("BODY", env.body)
-        log("PARAMS", query_params(env))
+        # Bodies and query params can carry PII (names, emails), so they only log at debug.
+        log(env[:method].upcase, url_without_query(env))
+        log("BODY", env.body, level: :debug)
+        log("PARAMS", query_params(env), level: :debug)
       end
 
       def response(env)
@@ -41,6 +41,10 @@ module Traitify
         end
 
         options[:log_level]
+      end
+
+      def url_without_query(env)
+        env.url.dup.tap{ |url| url.query = nil }.to_s
       end
 
       def query_params(env)
